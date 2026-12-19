@@ -1,5 +1,7 @@
 # BlueBubbles MCP Server v2.0
 
+[![CI](https://github.com/kleinpanic/bluebubbles-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/kleinpanic/bluebubbles-mcp/actions/workflows/ci.yml)
+
 A persistent HTTP/SSE MCP server exposing 20 tools over the BlueBubbles REST API. Runs as a launchd service on macOS, accessible over wg-teleport mesh.
 
 ## Architecture
@@ -82,7 +84,7 @@ systemctl --user start openclaw-bb-mcp-forward
 - **`bb_send_message`** `chat_guid, message, method?` — Send text. Bare +E164 auto-normalizes to `iMessage;-;+...`. Default method: `private-api`
 - **`bb_send_attachment`** `chat_guid, attachment (base64), filename, mimeType` — Send file
 - **`bb_get_attachment`** `guid, maxBytes?` — Download. <=200KB: inline base64. >200KB: `downloadUrl` (without the password; append `?password=...` yourself)
-- **`bb_react_message`** `chatGuid, messageGuid, reaction` — Tapback. Named string required: `"love"`, `"like"`, `"dislike"`, `"laugh"`, `"emphasize"`, `"question"`, prefix `-` to remove. Integer aliases 2000-2005 mapped internally.
+- **`bb_react_message`** `chatGuid, messageGuid, reaction` — Tapback. Named string required: `"love"`, `"like"`, `"dislike"`, `"laugh"`, `"emphasize"`, `"question"`, prefix `-` to remove. Integer aliases 2000-2005 (add) and 3000-3005 (remove) mapped internally.
 - **`bb_unsend_message`** `guid` — Unsend (private-api)
 - **`bb_edit_message`** `guid, editedMessage, backwardsCompatibilityMessage?` — Edit message (private-api)
 - **`bb_set_typing`** `guid, typing: boolean` — Typing indicator (private-api)
@@ -151,3 +153,7 @@ curl http://10.70.80.12:18791/health
 
 ### v1.0.0 (2026-03-16)
 - Initial: 7 tools, stdio transport
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).
